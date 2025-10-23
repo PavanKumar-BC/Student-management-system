@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Admin</title>
+    <style>
+        /* Full page gradient background */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #6a11cb, #2575fc); /* purple to blue */
+            color: #333;
+        }
+
+        /* Form container */
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95); /* slightly transparent white */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            width: 400px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        /* Heading */
+        h2 {
+            margin-bottom: 25px;
+            color: #2575fc;
+            font-size: 28px;
+        }
+
+        /* Input fields */
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Submit button */
+        button {
+            background-color: #2575fc;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #6a11cb;
+        }
+
+        /* Back link */
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #6a11cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-form">
+        <h2>📩 Contact Admin</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Subject:</label>
+            <input type="text" name="subject" required>
+            <label>Message:</label>
+            <textarea name="message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <a href="{% url 'student_dashboard' %}" class="back-link">⬅ Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Card</title>
+    <style>
+        /* Full page gradient background */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #333;
+        }
+
+        /* Container card */
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Heading */
+        h1 {
+            text-align: center;
+            color: #2575fc;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        th {
+            background: #6a11cb;
+            color: white;
+        }
+
+        /* Back link */
+        a {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #6a11cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Report Card</h1>
+        <table>
+            <tr><th>Subject</th><th>Marks</th></tr>
+            {% for mark in marks %}
+                <tr><td>{{ mark.subject }}</td><td>{{ mark.marks }}</td></tr>
+            {% empty %}
+                <tr><td colspan="2">No marks available</td></tr>
+            {% endfor %}
+        </table>
+        <a href="{% url 'student_dashboard' %}">⬅ Back to Dashboard</a>
+    </div>
+</body>
+</html>

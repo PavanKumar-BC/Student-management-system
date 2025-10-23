@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <style>
+        /* Page background */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc); /* purple to blue */
+            min-height: 100vh;
+            padding: 30px;
+            color: #333;
+        }
+
+        /* Welcome heading */
+        h2 {
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Card style */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 700px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #2575fc;
+            font-size: 24px;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #6a11cb;
+            color: white;
+        }
+
+        /* Buttons */
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        a.button {
+            display: inline-block;
+            background: #2575fc;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        a.button:hover {
+            background: #6a11cb;
+        }
+
+        /* Logout button different color */
+        a.logout-button {
+            background: #dc3545;
+        }
+
+        a.logout-button:hover {
+            background: #a71d2a;
+        }
+    </style>
+</head>
+<body>
+    <h2>Welcome, {{ student.name }}</h2>
+
+    <div class="card">
+        <h3>📘 Marks</h3>
+        <table>
+            <tr><th>Subject</th><th>Marks</th></tr>
+            {% for mark in marks %}
+                <tr><td>{{ mark.subject }}</td><td>{{ mark.marks }}</td></tr>
+            {% empty %}
+                <tr><td colspan="2">No marks available</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>📅 Attendance</h3>
+        <table>
+            <tr><th>Date</th><th>Status</th></tr>
+            {% for att in attendance %}
+                <tr><td>{{ att.date }}</td><td>{{ att.status }}</td></tr>
+            {% empty %}
+                <tr><td colspan="2">No attendance records</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>💰 Fees</h3>
+        <table>
+            <tr><th>Amount</th><th>Status</th></tr>
+            {% for fee in fees %}
+                <tr><td>{{ fee.amount }}</td><td>{{ fee.status }}</td></tr>
+            {% empty %}
+                <tr><td colspan="2">No fee data</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="actions">
+        <a href="/contact_admin/" class="button">📩 Contact Admin</a>
+        <a href="/download_report/" class="button">⬇️ Download Report</a>
+        <a href="/logout/" class="button logout-button">🚪 Logout</a>
+    </div>
+</body>
+</html>
